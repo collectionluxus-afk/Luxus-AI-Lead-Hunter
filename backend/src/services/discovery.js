@@ -1,12 +1,14 @@
 const searchUrl = "https://api.search.brave.com/res/v1/web/search";
 
 function buildQueries(product, market, buyerTypes) {
-  return [
-    `"${product}" wholesaler distributor India`,
-    `"${product}" corporate gifting supplier India`,
-    `${buyerTypes} ${product} buyer India`,
-    `${product} bulk order institutional procurement India`
-  ];
+  const products = product.split(",").map(value => value.trim()).filter(Boolean).slice(0, 6);
+  const terms = products.length ? products : [product];
+  const buyers = buyerTypes || "bag wholesalers, corporate gifting companies, distributors, retailers, importers, institutional buyers";
+  return terms.flatMap(term => [
+    `"${term}" wholesaler distributor ${market}`,
+    `"${term}" corporate gifting supplier ${market}`,
+    `${buyers} ${term} buyer ${market}`
+  ]).slice(0, 12);
 }
 
 async function braveSearch(query) {
