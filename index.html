@@ -31,6 +31,18 @@
       <article class="stat-card"><span>Converted</span><strong id="wonCount">0</strong></article>
     </section>
 
+    <section class="discover-panel">
+      <div class="discover-title"><div><p class="eyebrow">AI-ASSISTED PROSPECTING</p><h2>Discover potential buyers</h2><p class="muted">Search public business pages for prospects in your target market.</p></div><span class="api-status" id="apiStatus">API not checked</span></div>
+      <form id="discoverForm" class="discover-form">
+        <label>Product / service<input id="discoverProduct" required maxlength="120" placeholder="e.g. custom jute bags"></label>
+        <label>Target market<input id="discoverMarket" required maxlength="120" placeholder="e.g. Delhi, India"></label>
+        <label>Buyer types<input id="discoverTypes" maxlength="180" value="wholesalers, distributors, corporate gifting companies, retailers"></label>
+        <button class="button button-primary" id="discoverBtn" type="submit">Find buyers</button>
+      </form>
+      <p class="discover-note">Results are unverified public search leads, not confirmed buyers. Add backend provider keys to enable live discovery.</p>
+      <div id="discoveryResults" class="discovery-results" hidden></div>
+    </section>
+
     <section class="workspace">
       <div class="toolbar">
         <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search buyer, company, city or product..."></label>
@@ -42,7 +54,7 @@
       </div>
       <div id="emptyState" class="empty-state"><div class="empty-icon">↗</div><h3>No leads yet</h3><p>Add your first buyer to start building your pipeline.</p><button id="emptyAddBtn" class="button button-primary">Add your first lead</button></div>
     </section>
-    <p class="footnote">Your leads are currently saved in this browser only. Cloud backup and AI discovery will be connected in the next integration stage.</p>
+    <p class="footnote">Saved leads are stored in this browser. Buyer discovery requires the separately deployed API and provider keys.</p>
   </main>
 
   <dialog id="leadDialog">
