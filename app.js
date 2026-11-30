@@ -84,10 +84,11 @@ function saveDiscoveredLead(index){
   const items=JSON.parse($("discoveryResults").dataset.results||"[]");
   const item=items[index];if(!item)return;
   if(leads.some(l=>l.sourceUrl===item.url)){showToast("This source is already saved");return}
-  leads.unshift({id:crypto.randomUUID(),buyer:item.name,company:"",phone:"",email:"",city:$("discoverMarket").value.trim(),product:$("discoverProduct").value.trim(),status:"New",followDate:"",notes:(item.snippet||"")+(item.reason?"\\nAI note: "+item.reason:"")+"\\nSource: "+item.url,sourceUrl:item.url,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+  leads.unshift({id:crypto.randomUUID(),buyer:item.name,company:"",phone:"",email:"",city:$("discoverMarket").value.trim(),product:$("discoverProduct").value.trim(),status:"New",followDate:"",notes:(item.snippet||"")+(item.reason?"\nAI note: "+item.reason:"")+"\nSource: "+item.url,sourceUrl:item.url,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
   persist();showToast("Potential buyer saved — verify before outreach");
 }
-\nfunction exportCsv(){
+
+function exportCsv(){
   if(!leads.length){showToast("No leads to export");return}
   const cols=["buyer","company","phone","email","city","product","status","followDate","notes","createdAt","updatedAt"];
   const csv=[cols.join(","),...leads.map(l=>cols.map(k=>'"'+String(l[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
