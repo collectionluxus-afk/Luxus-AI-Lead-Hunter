@@ -46,4 +46,4 @@ app.use((err, _req, res, _next) => {
   console.error(err.message);
   res.status(400).json({ error: "Invalid request." });
 });
-app.listen(port, () => console.log(`Luxus Lead Hunter API listening on :${port}`));
+app.listen(port, "0.0.0.0", () => console.log(`Luxus Lead Hunter API listening on :${port}`));
