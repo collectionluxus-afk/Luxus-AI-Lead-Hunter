@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Luxus AI Lead Hunter buyer lead dashboard">
+  <title>Luxus AI Lead Hunter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Luxus AI Lead Hunter home">
+      <span class="brand-mark">L</span>
+      <span><strong>LUXUS AI</strong><small>LEAD HUNTER</small></span>
+    </a>
+    <div class="top-actions"><span class="local-tag">LOCAL WORKSPACE</span><button id="exportBtn" class="button button-outline">Export CSV</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">LUXUS COLLECTION</p><h1>Find your next buyer.</h1><p class="muted">Organise prospects, track follow-ups and focus on the strongest opportunities.</p></div>
+      <button id="addLeadBtn" class="button button-primary">＋ Add new lead</button>
+    </section>
+
+    <section class="stats" aria-label="Lead overview">
+      <article class="stat-card"><span>Total leads</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>New leads</span><strong id="newCount">0</strong></article>
+      <article class="stat-card"><span>Follow-up</span><strong id="followCount">0</strong></article>
+      <article class="stat-card"><span>Converted</span><strong id="wonCount">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search buyer, company, city or product..."></label>
+        <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>New</option><option>Contacted</option><option>Follow-up</option><option>Qualified</option><option>Converted</option><option>Not interested</option></select>
+      </div>
+      <div class="table-heading"><div><h2>Buyer leads</h2><p class="muted">Your saved prospects</p></div><span id="resultCount" class="muted">0 results</span></div>
+      <div class="table-scroll">
+        <table><thead><tr><th>Buyer / Company</th><th>City</th><th>Interested in</th><th>Priority</th><th>Status</th><th>Next follow-up</th><th></th></tr></thead><tbody id="leadRows"></tbody></table>
+      </div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">↗</div><h3>No leads yet</h3><p>Add your first buyer to start building your pipeline.</p><button id="emptyAddBtn" class="button button-primary">Add your first lead</button></div>
+    </section>
+    <p class="footnote">Your leads are currently saved in this browser only. Cloud backup and AI discovery will be connected in the next integration stage.</p>
+  </main>
+
+  <dialog id="leadDialog">
+    <form id="leadForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">LEAD DETAILS</p><h2 id="dialogTitle">Add new lead</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
+      <input type="hidden" id="leadId">
+      <div class="form-grid">
+        <label>Buyer name *<input id="buyerName" required maxlength="100" placeholder="Contact person"></label>
+        <label>Company name<input id="companyName" maxlength="120" placeholder="Company / business"></label>
+        <label>Phone / WhatsApp<input id="phone" maxlength="30" placeholder="+91..."></label>
+        <label>Email<input id="email" type="email" maxlength="120" placeholder="buyer@example.com"></label>
+        <label>City<input id="city" maxlength="80" placeholder="City"></label>
+        <label>Interested product<input id="product" maxlength="120" placeholder="Jute bags, folders, etc."></label>
+        <label>Status<select id="leadStatus"><option>New</option><option>Contacted</option><option>Follow-up</option><option>Qualified</option><option>Converted</option><option>Not interested</option></select></label>
+        <label>Next follow-up<input id="followDate" type="date"></label>
+        <label class="full">Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="Requirements, quantity, source, discussion..."></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="button button-outline">Cancel</button><button type="submit" class="button button-primary">Save lead</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
