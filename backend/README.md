@@ -19,8 +19,8 @@ Discovery: `POST /api/discover`
 ```json
 {
   "product": "custom jute bags",
-  "market": "Delhi, India",
-  "buyerTypes": "corporate gifting companies, wholesalers, retailers",
+  "market": "India",
+  "buyerTypes": "bag wholesalers, corporate gifting companies, promotional merchandise suppliers, distributors, retailers, importers, institutional buyers",
   "limit": 10
 }
 ```
